@@ -14,4 +14,8 @@ Para regenerar el libro desde cero: `python3 administracion/generar_control_rest
 
 `qr-resena.html`: abre la página en el navegador, pega el enlace de "Pedir reseñas" de tu Perfil de Negocio
 de Google (o el ID de lugar que empieza con `ChIJ`) y descarga la tarjeta de 4 × 6 pulgadas o solo el QR.
-Para que la página muestre siempre tu enlace, pégalo en `ENLACE_PREDETERMINADO` dentro del archivo.
+El enlace de La Cremería ya está puesto en `ENLACE_PREDETERMINADO` (https://g.page/r/CdWVjhm_RdyCECE/review).
+
+Imágenes listas para imprimir:
+- `qr-resena-tarjeta.png`: tarjeta de 4 × 6 pulgadas (10 × 15 cm) a 300 ppp.
+- `qr-resena-solo.png`: solo el QR, para el menú, la factura o la vitrina.
