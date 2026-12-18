@@ -4,43 +4,43 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <!-- ARTIFACT-HEAD-START -->
-<title>QR Reseñas La Cremería</title>
+<title>QR Reseñas Ajá</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap">
 <style>
-  /* Layout: dos columnas (formulario | vista previa de la tarjeta impresa); una columna en el celular. */
+  /* Layout: dos columnas (formulario | vista previa de la tarjeta impresa); una columna en el celular.
+     La interfaz es neutra; el color de la marca vive en la tarjeta. */
   :root {
-    --fresa: #c0333a;        /* rojo del logo */
-    --fresa-hondo: #9e262c;
-    --hoja: #6f9e2a;         /* verde "Sabor Pasión", oscurecido para texto */
-    --crema: #fff7ef;
-    --bg: #fdfaf8;
+    --bg: #f7f6f3;
     --panel: #ffffff;
-    --fg: #2a1a1b;
-    --muted: #6e5d5e;
-    --line: #ecdfdc;
+    --fg: #1d1f24;
+    --muted: #64676f;
+    --line: #e4e2dd;
     --campo: #ffffff;
-    --ok: #3f7d1f;
-    --aviso: #a35c00;
+    --suave: #f1efea;
+    --acento: #1d1f24;
+    --sobre-acento: #ffffff;
+    --ok: #2e7d32;
+    --aviso: #9a5b00;
     --error: #b3261e;
-    --sombra: 0 1px 2px rgba(60, 20, 20, .06), 0 8px 24px rgba(60, 20, 20, .06);
+    --sombra: 0 1px 2px rgba(20, 20, 30, .06), 0 8px 24px rgba(20, 20, 30, .07);
     --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --fresa: #ef6b70; --fresa-hondo: #f48f93; --hoja: #a9d65c; --crema: #2b1f1f;
-      --bg: #181213; --panel: #221a1b; --fg: #f6eceb; --muted: #bfaeae; --line: #3a2d2e;
-      --campo: #1c1516; --ok: #8fd36a; --aviso: #f0b45a; --error: #ff8a80;
+      --bg: #141518; --panel: #1c1e22; --fg: #eceae6; --muted: #a3a5ab; --line: #2e3036;
+      --campo: #17181b; --suave: #22252a; --acento: #eceae6; --sobre-acento: #17181b;
+      --ok: #8fd36a; --aviso: #f0b45a; --error: #ff8a80;
       --sombra: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --fresa: #ef6b70; --fresa-hondo: #f48f93; --hoja: #a9d65c; --crema: #2b1f1f;
-    --bg: #181213; --panel: #221a1b; --fg: #f6eceb; --muted: #bfaeae; --line: #3a2d2e;
-    --campo: #1c1516; --ok: #8fd36a; --aviso: #f0b45a; --error: #ff8a80;
+    --bg: #141518; --panel: #1c1e22; --fg: #eceae6; --muted: #a3a5ab; --line: #2e3036;
+    --campo: #17181b; --suave: #22252a; --acento: #eceae6; --sobre-acento: #17181b;
+    --ok: #8fd36a; --aviso: #f0b45a; --error: #ff8a80;
     --sombra: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     color-scheme: dark;
   }
@@ -65,14 +65,16 @@
     display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     margin-bottom: 22px;
   }
-  header.top .sello {
-    width: 64px; height: 64px; border-radius: 50%;
-    background: #fff url("../imagenes/logo.jpg") 9% 48% / 300% auto no-repeat;
-    border: 2px solid var(--line); flex: none;
+  #sello {
+    width: 60px; height: 60px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 1.6rem; line-height: 1;
+    background: #23262e center / contain no-repeat; color: #fff;
+    border: 2px solid var(--line);
   }
+  #sello.con-logo { background-color: #fff; }
   header.top h1 {
-    margin: 0; font-size: 1.6rem; line-height: 1.15; font-weight: 800;
-    color: var(--fresa); text-wrap: balance;
+    margin: 0; font-size: 1.6rem; line-height: 1.15; font-weight: 800; text-wrap: balance;
   }
   header.top p { margin: 2px 0 0; color: var(--muted); }
 
@@ -97,8 +99,9 @@
     margin: 0; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase;
     color: var(--muted); font-weight: 600;
   }
-  label { display: grid; gap: 6px; font-weight: 500; }
-  label small { font-weight: 400; color: var(--muted); }
+  label, .campo { display: grid; gap: 6px; font-weight: 500; }
+  label small, .campo small { font-weight: 400; color: var(--muted); }
+  .campo > span { font-weight: 500; }
   input[type="text"], input[type="url"] {
     width: 100%; min-width: 0;
     font: inherit; color: var(--fg);
@@ -106,8 +109,14 @@
     border: 1.5px solid var(--line); border-radius: 10px;
     padding: 11px 12px;
   }
+  input[type="file"] { font: inherit; font-size: .9rem; max-width: 100%; color: var(--muted); }
+  input[type="file"]::file-selector-button {
+    font: inherit; font-weight: 600; margin-right: 12px; cursor: pointer;
+    padding: 8px 14px; border-radius: 999px;
+    border: 1.5px solid var(--acento); background: transparent; color: var(--fg);
+  }
   input:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--fresa) 45%, transparent);
+    outline: 3px solid color-mix(in srgb, var(--acento) 40%, transparent);
     outline-offset: 2px;
   }
   input#enlace { font-size: 14px; }
@@ -115,29 +124,42 @@
   .estado.ok { color: var(--ok); }
   .estado.aviso { color: var(--aviso); }
   .estado.error { color: var(--error); }
-  .fila { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .colores { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .muestra {
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer; padding: 0;
+    border: 3px solid var(--panel); box-shadow: 0 0 0 1.5px var(--line);
+    background: var(--c);
+  }
+  .muestra[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--acento); }
+  input[type="color"] {
+    width: 44px; height: 36px; padding: 2px; cursor: pointer;
+    border: 1.5px solid var(--line); border-radius: 10px; background: var(--campo);
+  }
+  .colores small { color: var(--muted); font-weight: 400; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     font: inherit; font-weight: 600; font-size: .92rem;
     padding: 10px 16px; border-radius: 999px; cursor: pointer;
-    border: 1.5px solid var(--fresa); background: var(--fresa); color: #fff;
+    border: 1.5px solid var(--acento); background: var(--acento); color: var(--sobre-acento);
     text-decoration: none;
-    transition: background .15s ease, transform .1s ease;
+    transition: opacity .15s ease, transform .1s ease;
   }
-  .btn:hover { background: var(--fresa-hondo); border-color: var(--fresa-hondo); }
+  .btn:hover { opacity: .88; }
   .btn:active { transform: translateY(1px); }
-  .btn.sec { background: transparent; color: var(--fresa); }
-  .btn.sec:hover { background: color-mix(in srgb, var(--fresa) 10%, transparent); }
+  .btn.sec { background: transparent; color: var(--fg); }
+  .btn.sec:hover { background: var(--suave); opacity: 1; }
   .btn[aria-disabled="true"], .btn:disabled {
-    opacity: .45; cursor: not-allowed; pointer-events: none;
+    opacity: .4; cursor: not-allowed; pointer-events: none;
   }
 
   details.pasos {
     border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px;
-    background: var(--crema);
+    background: var(--suave);
   }
-  details.pasos summary { cursor: pointer; font-weight: 600; color: var(--fresa); }
+  details.pasos summary { cursor: pointer; font-weight: 600; }
   details.pasos ol { margin: 10px 0 4px; padding-left: 20px; display: grid; gap: 6px; }
   details.pasos code {
     font-size: .85em; background: var(--panel); border: 1px solid var(--line);
@@ -164,8 +186,8 @@
   @media print {
     @page { size: 4in 6in; margin: 0; }
     body { background: #fff; }
-    .wrap > *:not(.grid), .grid > .col:first-child, .vista > :not(.tarjeta-img) { display: none !important; }
-    .wrap, .grid, .vista { display: block; padding: 0; margin: 0; max-width: none; position: static; }
+    .wrap > *:not(.grid), .grid > .col:first-child, .vista > .bloque > :not(.tarjeta-img) { display: none !important; }
+    .wrap, .grid, .vista, .vista > .bloque { display: block; padding: 0; margin: 0; max-width: none; position: static; border: 0; }
     .tarjeta-img { width: 4in; height: 6in; box-shadow: none; border-radius: 0; }
   }
 </style>
@@ -175,17 +197,46 @@
 <!-- ARTIFACT-BODY-START -->
 <div class="wrap">
   <header class="top">
-    <div class="sello" role="img" aria-label="Logo de La Cremería"></div>
+    <div id="sello" aria-hidden="true">A</div>
     <div>
       <h1>QR para reseñas en Google</h1>
-      <p>Pega el enlace de reseñas de tu negocio y descarga la tarjeta lista para el mostrador.</p>
+      <p>Arma la tarjeta con el QR para que tus clientes dejen su reseña.</p>
     </div>
   </header>
 
   <div class="grid">
     <div class="col">
+      <section class="bloque" aria-labelledby="t-negocio">
+        <h2 id="t-negocio">1 · Tu negocio</h2>
+        <label for="nombre">Nombre
+          <input id="nombre" type="text" maxlength="28" value="Ajá" />
+        </label>
+        <div class="campo">
+          <span>Logo <small>(opcional)</small></span>
+          <small>Si no subes logo, la tarjeta muestra el nombre en letras grandes. PNG o JPG; los bordes blancos se recortan solos.</small>
+          <div class="fila">
+            <input id="logo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Subir logo" />
+            <button id="quitarLogo" class="btn sec" type="button" hidden>Quitar logo</button>
+          </div>
+          <p id="estadoLogo" class="estado" role="status" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <span>Color de la tarjeta</span>
+          <div class="colores" id="colores">
+            <button type="button" class="muestra" data-color="#23262e" style="--c:#23262e" aria-label="Carbón"></button>
+            <button type="button" class="muestra" data-color="#c0392b" style="--c:#c0392b" aria-label="Rojo"></button>
+            <button type="button" class="muestra" data-color="#d35400" style="--c:#d35400" aria-label="Naranja"></button>
+            <button type="button" class="muestra" data-color="#2e7d32" style="--c:#2e7d32" aria-label="Verde"></button>
+            <button type="button" class="muestra" data-color="#1e5aa8" style="--c:#1e5aa8" aria-label="Azul"></button>
+            <button type="button" class="muestra" data-color="#7b1e3a" style="--c:#7b1e3a" aria-label="Vino"></button>
+            <input id="color" type="color" value="#23262e" aria-label="Otro color" />
+            <small>o elige otro</small>
+          </div>
+        </div>
+      </section>
+
       <section class="bloque" aria-labelledby="t-enlace">
-        <h2 id="t-enlace">1 · Enlace de reseñas</h2>
+        <h2 id="t-enlace">2 · Enlace de reseñas</h2>
         <label for="enlace">
           Enlace de Google para dejar reseña
           <small>Sirve el enlace corto de "Pedir reseñas" o el ID de lugar (empieza con ChIJ).</small>
@@ -200,8 +251,8 @@
         <details class="pasos" id="pasos" open>
           <summary>¿Dónde consigo el enlace?</summary>
           <ol>
-            <li>En el celular, abre Google Maps con la cuenta de Google que administra La Cremería.</li>
-            <li>Toca tu foto de perfil y entra a <strong>Tu Perfil de Negocio</strong> (o busca "La Cremería" en Google estando conectado).</li>
+            <li>En el celular, abre Google Maps con la cuenta de Google que administra tu negocio.</li>
+            <li>Toca tu foto de perfil y entra a <strong>Tu Perfil de Negocio</strong> (o busca el nombre de tu negocio en Google estando conectado).</li>
             <li>Toca <strong>Pedir reseñas</strong> (también puede decir "Obtener más reseñas" o "Compartir formulario de reseñas").</li>
             <li>Copia el enlace. Se ve así: <code>https://g.page/r/CXXXXXXXXXXXX/review</code></li>
             <li>Pégalo arriba. El QR se actualiza al instante.</li>
@@ -211,30 +262,30 @@
       </section>
 
       <section class="bloque" aria-labelledby="t-textos">
-        <h2 id="t-textos">2 · Textos de la tarjeta</h2>
+        <h2 id="t-textos">3 · Textos de la tarjeta</h2>
         <label for="titulo">Título
-          <input id="titulo" type="text" maxlength="40" value="¿Te gustó tu vaso?" />
+          <input id="titulo" type="text" maxlength="40" value="¿Cómo estuvo todo?" />
         </label>
         <label for="subtitulo">Subtítulo
           <input id="subtitulo" type="text" maxlength="50" value="Déjanos tu reseña en Google" />
         </label>
         <label for="pie">Franja inferior
-          <input id="pie" type="text" maxlength="40" value="¡Gracias por tu visita!" />
+          <input id="pie" type="text" maxlength="40" value="¡Gracias por visitarnos!" />
         </label>
-        <label for="usuario">Usuario de redes
-          <input id="usuario" type="text" maxlength="30" value="@lacremeriacr" />
+        <label for="usuario">Usuario de redes <small>(opcional)</small>
+          <input id="usuario" type="text" maxlength="30" value="" placeholder="@tunegocio" />
         </label>
       </section>
     </div>
 
     <aside class="col vista" aria-labelledby="t-vista">
       <section class="bloque">
-        <h2 id="t-vista">3 · Vista previa</h2>
+        <h2 id="t-vista">4 · Vista previa</h2>
         <img id="tarjeta" class="tarjeta-img" alt="Tarjeta con el código QR para dejar una reseña en Google" width="1200" height="1800" />
         <!-- DESCARGAS-START -->
         <div class="fila">
-          <a id="bajarTarjeta" class="btn" href="#" download="la-cremeria-qr-resena-tarjeta.png" aria-disabled="true">Descargar tarjeta</a>
-          <a id="bajarQR" class="btn sec" href="#" download="la-cremeria-qr-resena.png" aria-disabled="true">Descargar solo QR</a>
+          <a id="bajarTarjeta" class="btn" href="#" download="qr-resena-tarjeta.png" aria-disabled="true">Descargar tarjeta</a>
+          <a id="bajarQR" class="btn sec" href="#" download="qr-resena.png" aria-disabled="true">Descargar solo QR</a>
           <button id="imprimir" class="btn sec" type="button" disabled>Imprimir</button>
         </div>
         <!-- DESCARGAS-END -->
@@ -251,16 +302,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function () {
-  // Si ya tienes el enlace, pégalo aquí y la página lo mostrará siempre de entrada.
+  // Valores con los que abre la página. El enlace es el de "Pedir reseñas" de Ajá en Google.
   var ENLACE_PREDETERMINADO = "https://g.page/r/CdWVjhm_RdyCECE/review";
-  var LOGO_SRC = "../imagenes/logo.jpg";
+  var NOMBRE_PREDETERMINADO = "Ajá";
+  var COLOR_PREDETERMINADO = "#23262e";
   var EJEMPLO = "https://g.page/r/EJEMPLO-pega-tu-enlace/review";
 
-  var COLOR = { fresa: "#c0333a", fresaHondo: "#9e262c", hoja: "#98c745", tinta: "#241416", gris: "#6e5d5e", estrella: "#f4b400", crema: "#fff7ef" };
-  var CLAVE = "lacremeria-qr-resena";
+  var TINTA = "#1d1f24", GRIS = "#64676f", ESTRELLA = "#f4b400";
+  var CLAVE = "qr-resena-v2", CLAVE_LOGO = "qr-resena-v2-logo";
 
   var $ = function (id) { return document.getElementById(id); };
-  var campos = ["enlace", "titulo", "subtitulo", "pie", "usuario"];
+  var campos = ["nombre", "enlace", "titulo", "subtitulo", "pie", "usuario", "color"];
 
   // ---------- Guardar lo escrito en este navegador ----------
   function leerGuardado() {
@@ -272,6 +324,22 @@
       campos.forEach(function (c) { d[c] = $(c).value; });
       localStorage.setItem(CLAVE, JSON.stringify(d));
     } catch (e) { /* sin almacenamiento: no pasa nada */ }
+  }
+
+  // ---------- Utilidades ----------
+  function luminancia(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+    if (!m) return 0;
+    var n = parseInt(m[1], 16);
+    var c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function slug(t) {
+    return (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "negocio";
   }
 
   // ---------- Interpretar lo que pegó el usuario ----------
@@ -312,7 +380,6 @@
     for (var r = 0; r < n; r++) {
       for (var c = 0; c < n; c++) {
         if (qr.isDark(r, c)) {
-          // Redondeo a píxeles enteros para bordes nítidos
           var x0 = Math.round(x + c * paso), y0 = Math.round(y + r * paso);
           var x1 = Math.round(x + (c + 1) * paso), y1 = Math.round(y + (r + 1) * paso);
           ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
@@ -368,7 +435,7 @@
     ctx.restore();
   }
 
-  function dibujarTarjeta(qr, logo, textos, esEjemplo) {
+  function dibujarTarjeta(qr, logo, t, esEjemplo) {
     var W = 1200, H = 1800;
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
@@ -378,37 +445,47 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
 
-    // Logo (recortado a su contenido)
+    var clara = luminancia(t.color) > 0.3;          // color claro: el texto encima va oscuro
+    var colorTitulo = clara ? TINTA : t.color;
+    var sobreFranja = clara ? TINTA : "#ffffff";
+
+    // Encabezado: logo subido o el nombre en letras grandes
     if (logo) {
-      var sx = 132, sy = 137, sw = 1319, sh = 680;
-      var lw = 700, lh = Math.round(lw * sh / sw);
-      ctx.drawImage(logo, sx, sy, sw, sh, (W - lw) / 2, 70, lw, lh);
+      var cajaW = 820, cajaH = 360;
+      var esc = Math.min(cajaW / logo.width, cajaH / logo.height);
+      var dw = logo.width * esc, dh = logo.height * esc;
+      ctx.drawImage(logo, (W - dw) / 2, 80 + (cajaH - dh) / 2, dw, dh);
+    } else {
+      textoAjustado(ctx, t.nombre, W / 2, 335, W - 200, 250, "800", colorTitulo);
+      ctx.fillStyle = t.color;
+      rectRedondo(ctx, W / 2 - 70, 428, 140, 12, 6);
+      ctx.fill();
     }
 
     // Título y subtítulo
-    textoAjustado(ctx, textos.titulo, W / 2, 530, W - 140, 88, "800", COLOR.fresa);
-    textoAjustado(ctx, textos.subtitulo, W / 2, 608, W - 160, 50, "500", COLOR.tinta);
+    textoAjustado(ctx, t.titulo, W / 2, 545, W - 140, 88, "800", colorTitulo);
+    textoAjustado(ctx, t.subtitulo, W / 2, 620, W - 160, 50, "500", TINTA);
 
     // Cinco estrellas
-    ctx.fillStyle = COLOR.estrella;
-    for (var i = 0; i < 5; i++) estrella(ctx, W / 2 + (i - 2) * 92, 680, 36, 15);
+    ctx.fillStyle = ESTRELLA;
+    for (var i = 0; i < 5; i++) estrella(ctx, W / 2 + (i - 2) * 92, 690, 36, 15);
 
     // Panel del QR
-    var panel = 760, px = (W - panel) / 2, py = 750;
+    var panel = 760, px = (W - panel) / 2, py = 760;
     rectRedondo(ctx, px, py, panel, panel, 44);
     ctx.fillStyle = "#ffffff"; ctx.fill();
-    ctx.lineWidth = 10; ctx.strokeStyle = COLOR.fresa; ctx.stroke();
+    ctx.lineWidth = 10; ctx.strokeStyle = t.color; ctx.stroke();
     var n = qr.getModuleCount();
     var lado = Math.floor((panel - 100) / n) * n; // módulos de tamaño entero
-    dibujarQR(ctx, qr, px + (panel - lado) / 2, py + (panel - lado) / 2, lado, COLOR.tinta);
+    dibujarQR(ctx, qr, px + (panel - lado) / 2, py + (panel - lado) / 2, lado, TINTA);
 
     // Instrucción
     ctx.font = "500 38px Poppins, system-ui, sans-serif";
-    ctx.fillStyle = COLOR.gris;
-    ctx.fillText("Escanea con la cámara de tu celular", W / 2, 1585);
+    ctx.fillStyle = GRIS;
+    ctx.fillText("Escanea con la cámara de tu celular", W / 2, 1590);
 
-    // Franja inferior con borde ondulado (como crema que escurre)
-    var yb = 1640;
+    // Franja inferior con borde ondulado
+    var yb = 1645;
     ctx.beginPath();
     ctx.moveTo(0, H);
     ctx.lineTo(0, yb);
@@ -420,13 +497,17 @@
     }
     ctx.lineTo(W, H);
     ctx.closePath();
-    ctx.fillStyle = COLOR.fresa;
+    ctx.fillStyle = t.color;
     ctx.fill();
-    textoAjustado(ctx, textos.pie, W / 2, 1722, W - 120, 52, "800", "#ffffff");
-    if (textos.usuario) {
+    if (t.usuario) {
+      textoAjustado(ctx, t.pie, W / 2, 1724, W - 120, 52, "800", sobreFranja);
       ctx.font = "500 32px Poppins, system-ui, sans-serif";
-      ctx.fillStyle = "rgba(255,255,255,.9)";
-      ctx.fillText("·  " + textos.usuario + "  ·", W / 2, 1772);
+      ctx.fillStyle = sobreFranja;
+      ctx.globalAlpha = 0.9;
+      ctx.fillText("·  " + t.usuario + "  ·", W / 2, 1774);
+      ctx.globalAlpha = 1;
+    } else {
+      textoAjustado(ctx, t.pie, W / 2, 1745, W - 120, 56, "800", sobreFranja);
     }
 
     if (esEjemplo) marcaEjemplo(ctx, W, H, 230);
@@ -448,14 +529,98 @@
     return cv;
   }
 
-  // ---------- Estado de la página ----------
+  // ---------- Logo ----------
   var logoImg = null;
+  function recortarLogo(img) {
+    var max = 1000;
+    var esc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    var w = Math.max(1, Math.round(img.naturalWidth * esc)), h = Math.max(1, Math.round(img.naturalHeight * esc));
+    var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    var ctx = cv.getContext("2d");
+    ctx.drawImage(img, 0, 0, w, h);
+    var d = ctx.getImageData(0, 0, w, h).data;
+    var x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var i = (y * w + x) * 4;
+        if (d[i + 3] > 16 && (d[i] < 238 || d[i + 1] < 238 || d[i + 2] < 238)) {
+          if (x < x0) x0 = x; if (x > x1) x1 = x;
+          if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+      }
+    }
+    if (x1 < 0) return cv;
+    var pad = Math.round(Math.max(w, h) * 0.01);
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad);
+    x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+    var out = document.createElement("canvas");
+    out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+    out.getContext("2d").drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+    return out;
+  }
+  function mensajeLogo(texto, tipo) {
+    var e = $("estadoLogo");
+    e.textContent = texto || "";
+    e.className = "estado" + (tipo ? " " + tipo : "");
+  }
+  function usarLogo(url, guardarlo) {
+    var img = new Image();
+    img.onload = function () {
+      logoImg = img;
+      if (guardarlo) {
+        try { localStorage.setItem(CLAVE_LOGO, url); } catch (e) { /* imagen muy grande para guardar: igual se usa ahora */ }
+      }
+      $("quitarLogo").hidden = false;
+      mensajeLogo(guardarlo ? "Logo listo." : "", "ok");
+      actualizar();
+    };
+    img.src = url;
+  }
+  $("logo").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { mensajeLogo("Ese archivo no es una imagen. Usa un PNG o JPG.", "error"); return; }
+    var lector = new FileReader();
+    lector.onload = function () {
+      var img = new Image();
+      img.onload = function () { usarLogo(recortarLogo(img).toDataURL("image/png"), true); };
+      img.onerror = function () { mensajeLogo("No pude abrir esa imagen. Prueba con otro archivo PNG o JPG.", "error"); };
+      img.src = lector.result;
+    };
+    lector.readAsDataURL(f);
+  });
+  $("quitarLogo").addEventListener("click", function () {
+    logoImg = null;
+    try { localStorage.removeItem(CLAVE_LOGO); } catch (e) {}
+    $("logo").value = "";
+    this.hidden = true;
+    mensajeLogo("Sin logo: la tarjeta muestra el nombre.", "");
+    actualizar();
+  });
+
+  // ---------- Estado de la página ----------
   var urlActual = "";
 
   function deshabilitar(el, si) {
     if (!el) return;
     if (el.tagName === "BUTTON") el.disabled = si;
     else el.setAttribute("aria-disabled", si ? "true" : "false");
+  }
+
+  function pintarSello(nombre, color) {
+    var s = $("sello");
+    if (logoImg) {
+      s.classList.add("con-logo");
+      s.style.backgroundImage = "url(" + logoImg.src + ")";
+      s.style.backgroundColor = "";
+      s.textContent = "";
+    } else {
+      s.classList.remove("con-logo");
+      s.style.backgroundImage = "";
+      s.style.backgroundColor = color;
+      s.style.color = luminancia(color) > 0.3 ? TINTA : "#ffffff";
+      s.textContent = (nombre.trim().charAt(0) || "?").toUpperCase();
+    }
   }
 
   function actualizar() {
@@ -471,28 +636,37 @@
 
     var valido = r.tipo === "ok" || r.tipo === "aviso";
     urlActual = valido ? r.url : "";
-    var esEjemplo = !valido;
     var qr = matrizQR(valido ? r.url : EJEMPLO);
-    var textos = {
-      titulo: $("titulo").value.trim() || "¿Te gustó tu vaso?",
+    var color = /^#[0-9a-f]{6}$/i.test($("color").value) ? $("color").value : COLOR_PREDETERMINADO;
+    var t = {
+      nombre: $("nombre").value.trim() || NOMBRE_PREDETERMINADO,
+      titulo: $("titulo").value.trim() || "¿Cómo estuvo todo?",
       subtitulo: $("subtitulo").value.trim() || "Déjanos tu reseña en Google",
-      pie: $("pie").value.trim() || "¡Gracias por tu visita!",
-      usuario: $("usuario").value.trim()
+      pie: $("pie").value.trim() || "¡Gracias por visitarnos!",
+      usuario: $("usuario").value.trim(),
+      color: color
     };
 
-    var tarjeta = dibujarTarjeta(qr, logoImg, textos, esEjemplo).toDataURL("image/png");
-    var solo = dibujarSoloQR(qr, esEjemplo).toDataURL("image/png");
+    var tarjeta = dibujarTarjeta(qr, logoImg, t, !valido).toDataURL("image/png");
+    var solo = dibujarSoloQR(qr, !valido).toDataURL("image/png");
     $("tarjeta").src = tarjeta;
+    $("tarjeta").alt = "Tarjeta de " + t.nombre + " con el código QR para dejar una reseña en Google";
     $("qrSolo").src = solo;
+
+    document.querySelectorAll(".muestra").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-color").toLowerCase() === color.toLowerCase() ? "true" : "false");
+    });
+    pintarSello(t.nombre, color);
 
     var probar = $("probar");
     probar.href = valido ? r.url : "#";
     deshabilitar(probar, !valido);
     deshabilitar($("copiar"), !valido);
 
+    var base = slug(t.nombre);
     var bt = $("bajarTarjeta"), bq = $("bajarQR"), imp = $("imprimir");
-    if (bt) { bt.href = valido ? tarjeta : "#"; deshabilitar(bt, !valido); }
-    if (bq) { bq.href = valido ? solo : "#"; deshabilitar(bq, !valido); }
+    if (bt) { bt.href = valido ? tarjeta : "#"; bt.download = base + "-qr-resena-tarjeta.png"; deshabilitar(bt, !valido); }
+    if (bq) { bq.href = valido ? solo : "#"; bq.download = base + "-qr-resena.png"; deshabilitar(bq, !valido); }
     deshabilitar(imp, !valido);
 
     if (valido) $("pasos").open = false;
@@ -511,10 +685,14 @@
   // ---------- Arranque ----------
   var guardado = leerGuardado();
   campos.forEach(function (c) {
-    if (typeof guardado[c] === "string" && (c === "enlace" ? guardado[c] : guardado[c].trim())) $(c).value = guardado[c];
+    var v = guardado[c];
+    if (typeof v === "string" && (c === "usuario" || v.trim())) $(c).value = v;
     $(c).addEventListener("input", actualizar);
   });
-  if (!$("enlace").value && ENLACE_PREDETERMINADO) $("enlace").value = ENLACE_PREDETERMINADO;
+  if (!$("enlace").value) $("enlace").value = ENLACE_PREDETERMINADO;
+  document.querySelectorAll(".muestra").forEach(function (b) {
+    b.addEventListener("click", function () { $("color").value = b.getAttribute("data-color"); actualizar(); });
+  });
   $("copiar").addEventListener("click", copiar);
   if ($("imprimir")) $("imprimir").addEventListener("click", function () { window.print(); });
   ["probar", "bajarTarjeta", "bajarQR"].forEach(function (id) {
@@ -524,9 +702,9 @@
 
   function iniciar() {
     actualizar();
-    var img = new Image();
-    img.onload = function () { logoImg = img; actualizar(); };
-    img.src = LOGO_SRC;
+    var logoGuardado = null;
+    try { logoGuardado = localStorage.getItem(CLAVE_LOGO); } catch (e) {}
+    if (logoGuardado) usarLogo(logoGuardado, false);
   }
   var fuentes = (document.fonts && document.fonts.load)
     ? Promise.all([

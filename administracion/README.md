@@ -10,12 +10,13 @@ gastos, cierre de caja, estado de resultados, punto de equilibrio, flujo de caja
 
 Para regenerar el libro desde cero: `python3 administracion/generar_control_restaurante.py`
 
-## QR para reseñas en Google
+## QR para reseñas en Google (Ajá)
 
-`qr-resena.html`: abre la página en el navegador, pega el enlace de "Pedir reseñas" de tu Perfil de Negocio
-de Google (o el ID de lugar que empieza con `ChIJ`) y descarga la tarjeta de 4 × 6 pulgadas o solo el QR.
-El enlace de La Cremería ya está puesto en `ENLACE_PREDETERMINADO` (https://g.page/r/CdWVjhm_RdyCECE/review).
+`qr-resena.html`: abre la página en el navegador para armar la tarjeta con el QR de reseñas en Google.
+Ya trae el nombre **Ajá** y su enlace de "Pedir reseñas" (https://g.page/r/CdWVjhm_RdyCECE/review),
+fijados en `NOMBRE_PREDETERMINADO` y `ENLACE_PREDETERMINADO`. Desde la página se puede subir el logo,
+elegir el color, cambiar los textos y descargar la tarjeta de 4 × 6 pulgadas o solo el QR.
 
 Imágenes listas para imprimir:
-- `qr-resena-tarjeta.png`: tarjeta de 4 × 6 pulgadas (10 × 15 cm) a 300 ppp.
-- `qr-resena-solo.png`: solo el QR, para el menú, la factura o la vitrina.
+- `aja-qr-resena-tarjeta.png`: tarjeta de 4 × 6 pulgadas (10 × 15 cm) a 300 ppp.
+- `aja-qr-resena-solo.png`: solo el QR, para el menú, la factura o la vitrina.
