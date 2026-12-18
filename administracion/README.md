@@ -13,9 +13,10 @@ Para regenerar el libro desde cero: `python3 administracion/generar_control_rest
 ## QR para reseñas en Google (Ajá)
 
 `qr-resena.html`: abre la página en el navegador para armar la tarjeta con el QR de reseñas en Google.
-Ya trae el nombre **Ajá** y su enlace de "Pedir reseñas" (https://g.page/r/CdWVjhm_RdyCECE/review),
-fijados en `NOMBRE_PREDETERMINADO` y `ENLACE_PREDETERMINADO`. Desde la página se puede subir el logo,
-elegir el color, cambiar los textos y descargar la tarjeta de 4 × 6 pulgadas o solo el QR.
+Ya trae todo lo de **Ajá**: su enlace de "Pedir reseñas" (https://g.page/r/CdWVjhm_RdyCECE/review),
+su logo (incluido dentro de la página; el archivo limpio está en `imagenes/aja-logo.png`) y sus colores
+(naranja `#F04B23`, crema `#F6F2E1`). Desde la página se puede elegir fondo de color o blanco, subir otro
+logo, cambiar los textos y descargar la tarjeta de 4 × 6 pulgadas o solo el QR.
 
 Imágenes listas para imprimir:
 - `aja-qr-resena-tarjeta.png`: tarjeta de 4 × 6 pulgadas (10 × 15 cm) a 300 ppp.
